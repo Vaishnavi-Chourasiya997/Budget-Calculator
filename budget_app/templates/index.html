@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    pre {
+      background: white;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Budget Calculator</h1>
+
+  <form id="budgetForm">
+    <label>Income:</label>
+    <input type="number" id="income" required placeholder="Enter your income">
+
+    <label>Expenses (comma separated):</label>
+    <input type="text" id="expenses" required placeholder="e.g., 5000,2000,3000">
+
+    <button type="submit">Calculate</button>
+  </form>
+
+  <h2>Results</h2>
+  <pre id="result"></pre>
+
+  <script>
+    document.getElementById("budgetForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const income = parseFloat(document.getElementById("income").value);
+      const expenses = document.getElementById("expenses").value.split(',').map(e => parseFloat(e.trim()));
+
+      const response = await fetch("http://127.0.0.1:8000/calculate/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ income, expenses }),
+      });
+
+      const data = await response.json();
+      document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
